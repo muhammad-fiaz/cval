@@ -1,0 +1,129 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "dev-debug",
+      "displayName": "Developer debug (C and C++)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CVAL_WARNINGS_AS_ERRORS": "ON",
+        "CVAL_BUILD_TESTS": "ON",
+        "CVAL_BUILD_EXAMPLES": "OFF",
+        "CVAL_BUILD_BENCHMARKS": "OFF",
+        "CVAL_ENABLE_CPP": "ON"
+      }
+    },
+    {
+      "name": "dev-release",
+      "displayName": "Developer release (C and C++)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CVAL_WARNINGS_AS_ERRORS": "ON",
+        "CVAL_BUILD_TESTS": "ON",
+        "CVAL_BUILD_EXAMPLES": "OFF",
+        "CVAL_BUILD_BENCHMARKS": "ON",
+        "CVAL_ENABLE_CPP": "ON"
+      }
+    },
+    {
+      "name": "dev-static",
+      "displayName": "Static library only",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CVAL_BUILD_SHARED": "OFF",
+        "CVAL_BUILD_STATIC": "ON",
+        "CVAL_WARNINGS_AS_ERRORS": "ON",
+        "CVAL_BUILD_TESTS": "ON",
+        "CVAL_BUILD_EXAMPLES": "OFF"
+      }
+    },
+    {
+      "name": "dev-shared-only",
+      "displayName": "Shared library only",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CVAL_BUILD_SHARED": "ON",
+        "CVAL_BUILD_STATIC": "OFF",
+        "CVAL_WARNINGS_AS_ERRORS": "ON",
+        "CVAL_BUILD_TESTS": "ON",
+        "CVAL_BUILD_EXAMPLES": "OFF"
+      }
+    },
+    {
+      "name": "c-only",
+      "displayName": "Pure C build (no C++ compiler required)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CVAL_ENABLE_CPP": "OFF",
+        "CVAL_WARNINGS_AS_ERRORS": "ON",
+        "CVAL_BUILD_TESTS": "ON",
+        "CVAL_BUILD_EXAMPLES": "OFF"
+      }
+    },
+    {
+      "name": "asan",
+      "displayName": "Address and undefined-behavior sanitizers",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CVAL_ENABLE_SANITIZERS": "ON",
+        "CVAL_BUILD_TESTS": "ON",
+        "CVAL_BUILD_EXAMPLES": "OFF"
+      }
+    },
+    {
+      "name": "coverage",
+      "displayName": "Coverage instrumentation",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CVAL_ENABLE_COVERAGE": "ON",
+        "CVAL_BUILD_TESTS": "ON",
+        "CVAL_BUILD_EXAMPLES": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "dev-debug", "configurePreset": "dev-debug" },
+    { "name": "dev-release", "configurePreset": "dev-release" },
+    { "name": "dev-static", "configurePreset": "dev-static" },
+    { "name": "dev-shared-only", "configurePreset": "dev-shared-only" },
+    { "name": "c-only", "configurePreset": "c-only" },
+    { "name": "asan", "configurePreset": "asan" },
+    { "name": "coverage", "configurePreset": "coverage" }
+  ],
+  "testPresets": [
+    {
+      "name": "default",
+      "hidden": true,
+      "output": { "outputOnFailure": true },
+      "execution": { "noTestsAction": "error" }
+    },
+    { "name": "dev-debug", "inherits": "default", "configurePreset": "dev-debug" },
+    { "name": "dev-release", "inherits": "default", "configurePreset": "dev-release" },
+    { "name": "dev-static", "inherits": "default", "configurePreset": "dev-static" },
+    { "name": "dev-shared-only", "inherits": "default", "configurePreset": "dev-shared-only" },
+    { "name": "c-only", "inherits": "default", "configurePreset": "c-only" },
+    { "name": "asan", "inherits": "default", "configurePreset": "asan" },
+    { "name": "coverage", "inherits": "default", "configurePreset": "coverage" }
+  ]
+}
