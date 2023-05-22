@@ -92,13 +92,33 @@ endfunction()
 # ---------------------------------------------------------------------------
 
 set(CVAL_SOURCES
+    src/core/error.c
+    src/core/result.c
+    src/core/status.c
+    src/core/types.c
+    src/core/validate.c
     src/core/version.c
+    src/formats/format.c
+    src/memory/allocator.c
+    src/schema/schema.c
+    src/validators/array.c
+    src/validators/number.c
+    src/validators/object.c
+    src/validators/string.c
 )
 
 set(CVAL_PUBLIC_HEADERS
-    include/cval/cval.h
+    include/cval/allocator.h
     include/cval/config.h
+    include/cval/cval.h
+    include/cval/error.h
     include/cval/export.h
+    include/cval/format.h
+    include/cval/result.h
+    include/cval/schema.h
+    include/cval/status.h
+    include/cval/types.h
+    include/cval/validator.h
     include/cval/version.h
 )
 
@@ -106,6 +126,9 @@ function(cval_configure_library target)
     target_include_directories(${target} PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+    )
+    target_include_directories(${target} PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/src
     )
     set_target_properties(${target} PROPERTIES
         C_STANDARD 23

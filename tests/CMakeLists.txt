@@ -1,12 +1,17 @@
 function(cval_add_test name)
     add_executable(${name} ${ARGN})
     target_link_libraries(${name} PRIVATE cval::cval)
+    target_include_directories(${name} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     cval_apply_build_options(${name})
     add_test(NAME ${name} COMMAND ${name})
 endfunction()
 
 cval_add_test(test_version unit/test_version.c)
 cval_add_test(test_headers_c portability/test_headers.c)
+cval_add_test(test_types unit/test_types.c)
+cval_add_test(test_allocator unit/test_allocator.c)
+cval_add_test(test_error unit/test_error.c)
+cval_add_test(test_result unit/test_result.c)
 
 if(CVAL_ENABLE_CPP)
     cval_add_test(test_headers_cpp portability/test_headers_cpp.cpp)

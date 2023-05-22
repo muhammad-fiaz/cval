@@ -12,5 +12,13 @@
 #include <cval/config.h>
 #include <cval/export.h>
 #include <cval/version.h>
+#include <cval/status.h>
+#include <cval/types.h>
+#include <cval/allocator.h>
+#include <cval/error.h>
+#include <cval/result.h>
+#include <cval/format.h>
+#include <cval/schema.h>
+#include <cval/validator.h>
 
 #endif /* CVAL_CVAL_H */
