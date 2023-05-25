@@ -1722,9 +1722,6 @@ static cval_status_t validate_float_definition(const cval_schema_t *schema) {
         if (schema->as.floating.finite && !isfinite(expected)) {
             return CVAL_STATUS_INVALID_SCHEMA;
         }
-        if (isinf(expected) && tolerance > 0.0) {
-            return CVAL_STATUS_INVALID_SCHEMA;
-        }
         const double lower = expected - tolerance;
         const double upper = expected + tolerance;
         if (schema->as.floating.has_min) {
