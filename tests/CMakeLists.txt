@@ -16,6 +16,8 @@ cval_add_test(test_allocator_failures unit/test_allocator_failures.c)
 cval_add_test(test_schema unit/test_schema.c)
 cval_add_test(test_string unit/test_string.c)
 cval_add_test(test_number unit/test_number.c)
+cval_add_test(test_scalar unit/test_scalar.c)
+cval_add_test(test_logical unit/test_logical.c)
 
 if(CVAL_ENABLE_CPP)
     cval_add_test(test_headers_cpp portability/test_headers_cpp.cpp)
