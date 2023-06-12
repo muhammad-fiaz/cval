@@ -22,6 +22,7 @@ cval_add_test(test_array unit/test_array.c)
 cval_add_test(test_object unit/test_object.c)
 cval_add_test(test_formats unit/test_formats.c)
 cval_add_test(test_formats_extended unit/test_formats_extended.c)
+cval_add_test(test_limits unit/test_limits.c)
 
 if(CVAL_ENABLE_CPP)
     cval_add_test(test_headers_cpp portability/test_headers_cpp.cpp)
