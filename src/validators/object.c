@@ -74,8 +74,11 @@ cval_status_t cval__validate_object(cval_validation_state_t *state, const cval_s
     if (schema->as.object.has_exact && count != schema->as.object.exact_fields) {
         (void) snprintf(constraint, sizeof(constraint), "field_count=%zu",
                         schema->as.object.exact_fields);
-        status = emit_object_error(state, CVAL_ERROR_OBJECT_TOO_FEW_FIELDS, CVAL_TYPE_OBJECT,
-                                   CVAL_TYPE_OBJECT,
+        bool too_few = count < schema->as.object.exact_fields;
+        status = emit_object_error(state,
+                                   too_few ? CVAL_ERROR_OBJECT_TOO_FEW_FIELDS
+                                           : CVAL_ERROR_OBJECT_TOO_MANY_FIELDS,
+                                   CVAL_TYPE_OBJECT, CVAL_TYPE_OBJECT,
                                    "object field count does not match the required count",
                                    constraint);
         if (status != CVAL_STATUS_OK || state->stop) {
