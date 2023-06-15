@@ -23,7 +23,7 @@
         "CMAKE_BUILD_TYPE": "Debug",
         "CVAL_WARNINGS_AS_ERRORS": "ON",
         "CVAL_BUILD_TESTS": "ON",
-        "CVAL_BUILD_EXAMPLES": "OFF",
+        "CVAL_BUILD_EXAMPLES": "ON",
         "CVAL_BUILD_BENCHMARKS": "OFF",
         "CVAL_ENABLE_CPP": "ON"
       }
@@ -36,7 +36,7 @@
         "CMAKE_BUILD_TYPE": "Release",
         "CVAL_WARNINGS_AS_ERRORS": "ON",
         "CVAL_BUILD_TESTS": "ON",
-        "CVAL_BUILD_EXAMPLES": "OFF",
+        "CVAL_BUILD_EXAMPLES": "ON",
         "CVAL_BUILD_BENCHMARKS": "ON",
         "CVAL_ENABLE_CPP": "ON"
       }
@@ -51,7 +51,7 @@
         "CVAL_BUILD_STATIC": "ON",
         "CVAL_WARNINGS_AS_ERRORS": "ON",
         "CVAL_BUILD_TESTS": "ON",
-        "CVAL_BUILD_EXAMPLES": "OFF"
+        "CVAL_BUILD_EXAMPLES": "ON"
       }
     },
     {
@@ -64,7 +64,7 @@
         "CVAL_BUILD_STATIC": "OFF",
         "CVAL_WARNINGS_AS_ERRORS": "ON",
         "CVAL_BUILD_TESTS": "ON",
-        "CVAL_BUILD_EXAMPLES": "OFF"
+        "CVAL_BUILD_EXAMPLES": "ON"
       }
     },
     {
@@ -76,7 +76,7 @@
         "CVAL_ENABLE_CPP": "OFF",
         "CVAL_WARNINGS_AS_ERRORS": "ON",
         "CVAL_BUILD_TESTS": "ON",
-        "CVAL_BUILD_EXAMPLES": "OFF"
+        "CVAL_BUILD_EXAMPLES": "ON"
       }
     },
     {
@@ -87,7 +87,7 @@
         "CMAKE_BUILD_TYPE": "Debug",
         "CVAL_ENABLE_SANITIZERS": "ON",
         "CVAL_BUILD_TESTS": "ON",
-        "CVAL_BUILD_EXAMPLES": "OFF"
+        "CVAL_BUILD_EXAMPLES": "ON"
       }
     },
     {
@@ -98,7 +98,7 @@
         "CMAKE_BUILD_TYPE": "Debug",
         "CVAL_ENABLE_COVERAGE": "ON",
         "CVAL_BUILD_TESTS": "ON",
-        "CVAL_BUILD_EXAMPLES": "OFF"
+        "CVAL_BUILD_EXAMPLES": "ON"
       }
     }
   ],
