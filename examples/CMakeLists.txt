@@ -5,3 +5,5 @@ function(cval_add_example name)
 endfunction()
 
 cval_add_example(cval_example_basic c/basic_validation.c)
+cval_add_example(cval_example_object c/object_schema.c)
+cval_add_example(cval_example_custom c/custom_validator.c)
