@@ -26,4 +26,5 @@ cval_add_test(test_limits unit/test_limits.c)
 
 if(CVAL_ENABLE_CPP)
     cval_add_test(test_headers_cpp portability/test_headers_cpp.cpp)
+    cval_add_test(test_cpp_wrapper cpp/test_cpp_wrapper.cpp)
 endif()
