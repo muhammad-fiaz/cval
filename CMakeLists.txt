@@ -31,6 +31,11 @@ if(CVAL_ENABLE_CPP)
     set(CMAKE_CXX_STANDARD 20)
     set(CMAKE_CXX_STANDARD_REQUIRED ON)
     set(CMAKE_CXX_EXTENSIONS OFF)
+    if(MSVC)
+        # cval_apply_build_options adds /EHsc per target. Remove CMake's
+        # default so the no-exceptions test can disable unwinding cleanly.
+        string(REPLACE "/EHsc" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
+    endif()
 endif()
 
 include(GNUInstallDirs)
@@ -47,16 +52,29 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 # ---------------------------------------------------------------------------
 
 function(cval_apply_build_options target)
+    set(cval_no_exceptions FALSE)
+    if(ARGC GREATER 1 AND "${ARGV1}" STREQUAL "NO_EXCEPTIONS")
+        set(cval_no_exceptions TRUE)
+    endif()
     if(MSVC)
-        target_compile_options(${target} PRIVATE
-            $<$<COMPILE_LANGUAGE:C>:/W4>
-            $<$<COMPILE_LANGUAGE:CXX>:/W4 /permissive- /EHsc>
-        )
+        if(cval_no_exceptions)
+            target_compile_options(${target} PRIVATE
+                $<$<COMPILE_LANGUAGE:CXX>:/W4 /permissive- /EHs-c->
+            )
+        else()
+            target_compile_options(${target} PRIVATE
+                $<$<COMPILE_LANGUAGE:C>:/W4>
+                $<$<COMPILE_LANGUAGE:CXX>:/W4 /permissive- /EHsc>
+            )
+        endif()
     else()
         target_compile_options(${target} PRIVATE
             $<$<COMPILE_LANGUAGE:C>:-Wall -Wextra -Wpedantic -Wconversion -Wshadow -Wstrict-prototypes -Wmissing-prototypes>
             $<$<COMPILE_LANGUAGE:CXX>:-Wall -Wextra -Wpedantic -Wconversion -Wshadow>
         )
+        if(cval_no_exceptions)
+            target_compile_options(${target} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions>)
+        endif()
     endif()
 
     if(CVAL_WARNINGS_AS_ERRORS)

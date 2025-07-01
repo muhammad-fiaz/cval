@@ -29,4 +29,15 @@ if(CVAL_ENABLE_CPP)
     cval_add_test(test_headers_cpp portability/test_headers_cpp.cpp)
     cval_add_test(test_cpp_wrapper cpp/test_cpp_wrapper.cpp)
     cval_add_test(test_concurrency cpp/test_concurrency.cpp)
+    cval_add_test(test_cpp23 cpp/test_cpp23.cpp)
+    set_target_properties(test_cpp23 PROPERTIES
+        CXX_STANDARD 23
+        CXX_STANDARD_REQUIRED YES
+        CXX_EXTENSIONS NO
+    )
+    add_executable(test_cpp_noexcept cpp/test_cpp_noexcept.cpp)
+    target_link_libraries(test_cpp_noexcept PRIVATE cval::cval)
+    target_include_directories(test_cpp_noexcept PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    cval_apply_build_options(test_cpp_noexcept NO_EXCEPTIONS)
+    add_test(NAME test_cpp_noexcept COMMAND test_cpp_noexcept)
 endif()
