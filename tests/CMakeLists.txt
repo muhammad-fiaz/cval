@@ -41,3 +41,16 @@ if(CVAL_ENABLE_CPP)
     cval_apply_build_options(test_cpp_noexcept NO_EXCEPTIONS)
     add_test(NAME test_cpp_noexcept COMMAND test_cpp_noexcept)
 endif()
+
+# Installs into a staging prefix and builds a find_package() consumer.
+add_test(NAME test_package_install
+    COMMAND ${CMAKE_COMMAND}
+        "-DCVAL_SOURCE_DIR=${PROJECT_SOURCE_DIR}"
+        "-DCVAL_BINARY_DIR=${CMAKE_BINARY_DIR}"
+        "-DCVAL_STAGE_DIR=${CMAKE_CURRENT_BINARY_DIR}/package-stage"
+        "-DCVAL_CONSUMER_BUILD_DIR=${CMAKE_CURRENT_BINARY_DIR}/package-consumer"
+        "-DCVAL_GENERATOR=${CMAKE_GENERATOR}"
+        "-DCVAL_CONFIG=$<CONFIG>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/package/run_package_test.cmake"
+)
+set_tests_properties(test_package_install PROPERTIES TIMEOUT 300)

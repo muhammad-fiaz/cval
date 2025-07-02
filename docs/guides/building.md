@@ -151,4 +151,5 @@ sanitizer flags, so use them with a GCC or Clang toolchain.
 
 A minimal smoke test after installation is to configure a tiny consumer
 project with `CMAKE_PREFIX_PATH` pointing at the install prefix, build it, and
-run it.
+run it. `tests/package/` contains the consumer used by the automated package
+integration test and is a working example.
