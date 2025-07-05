@@ -1,0 +1,88 @@
+name: Release Artifacts
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Package ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux x86_64
+            os: ubuntu-latest
+            artifact: cval-linux-x86_64
+            archive: cval-linux-x86_64.tar.gz
+          - name: macOS
+            os: macos-latest
+            artifact: cval-macos
+            archive: cval-macos.tar.gz
+          - name: Windows x64
+            os: windows-latest
+            artifact: cval-windows-x64
+            archive: cval-windows-x64.zip
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Ninja (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+
+      - name: Install Ninja (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ninja
+
+      - name: Configure
+        run: cmake --preset dev-release
+
+      - name: Build
+        run: cmake --build --preset dev-release
+
+      - name: Test
+        run: ctest --preset dev-release --output-on-failure
+
+      - name: Install to staging prefix
+        run: cmake --install build/dev-release --prefix stage
+
+      - name: Archive (Linux/macOS)
+        if: runner.os != 'Windows'
+        run: tar -czf "${{ matrix.archive }}" -C stage .
+
+      - name: Archive (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path stage\* -DestinationPath "${{ matrix.archive }}"
+
+      - name: Checksum (Linux)
+        if: runner.os == 'Linux'
+        run: sha256sum "${{ matrix.archive }}" > "${{ matrix.archive }}.sha256"
+
+      - name: Checksum (macOS)
+        if: runner.os == 'macOS'
+        run: shasum -a 256 "${{ matrix.archive }}" > "${{ matrix.archive }}.sha256"
+
+      - name: Checksum (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash "${{ matrix.archive }}" -Algorithm SHA256).Hash.ToLower()
+          "$hash  ${{ matrix.archive }}" | Set-Content "${{ matrix.archive }}.sha256"
+
+      - name: Upload archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            ${{ matrix.archive }}
+            ${{ matrix.archive }}.sha256
+          if-no-files-found: error
+          retention-days: 14
