@@ -14,13 +14,15 @@ Enumerations are ABI-stable and append-only.
 
 | Function | Purpose |
 | --- | --- |
-| `cval_status_string(status)` | Static name for a status code (`"ok"`, `"out_of_memory"`, ...). |
+| `cval_status_string(status)` | Static human-readable status text (for example `"ok"` or `"out of memory"`). |
 | `cval_version()`, `cval_version_major/minor/patch()` | Library version. |
 | `cval_abi_version()` | Compiled ABI version (`CVAL_ABI_VERSION`). |
 
-`cval_status_t` values: `OK`, `INVALID_ARGUMENT`, `OUT_OF_MEMORY`,
-`INVALID_STATE`, `UNFINALIZED`, `INVALID_SCHEMA`, `VALIDATION_FAILED`,
-`LIMIT_EXCEEDED`, `NOT_FOUND`, `UNSUPPORTED`, `INTERNAL`, and `CUSTOM`.
+`cval_status_t` values: `OK`, `VALIDATION_FAILED`, `INVALID_ARGUMENT`,
+`OUT_OF_MEMORY`, `UNSUPPORTED`, `UNFINALIZED`, `INVALID_SCHEMA`,
+`LIMIT_EXCEEDED`, `INTERNAL`, `ABI_MISMATCH`, and `INVALID_STATE`.
+`VALIDATION_FAILED` is reserved for custom validator callbacks; validation
+itself reports invalid values through result errors while returning `OK`.
 
 ## Values (`types.h`)
 
@@ -42,8 +44,9 @@ Object fields use `cval_field_make`.
 - `cval_type_name(type)` returns `"none"`, `"null"`, `"boolean"`, `"int"`,
   `"uint"`, `"float"`, `"string"`, `"array"`, `"object"`, or `"unknown"`.
 - `cval_value_equals(lhs, rhs)` performs deep equality. Object equality is
-  order-independent and uses each key's first occurrence. `NaN` never equals
-  anything, while `-0.0` equals `0.0`. `NULL` equals only `NULL`.
+  order-independent and compares field names as byte views; objects containing
+  duplicate keys are never equal to anything, including themselves. `NaN` never
+  equals anything, while `-0.0` equals `0.0`. `NULL` equals only `NULL`.
 - Values are borrowed views. The caller owns all referenced storage and must
   keep it alive and unmodified during validation.
 
