@@ -134,6 +134,7 @@ full RFC or ISO implementations.
 - [Architecture](docs/architecture.md)
 - [C API reference](docs/c-api.md)
 - [C++ wrapper reference](docs/cpp-api.md)
+- [Error handling and results](docs/guides/errors.md)
 - [Schema composition and custom validators](docs/guides/composition.md)
 - [Building, installing, and integrating](docs/guides/building.md)
 

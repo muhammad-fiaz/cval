@@ -162,5 +162,7 @@ validation can reuse capacity.
 
 - [architecture.md](architecture.md) explains ownership and the validation
   pipeline.
+- [guides/errors.md](guides/errors.md) covers statuses, result reuse, error
+  budgets, and formatting.
 - [c-api.md](c-api.md) and [cpp-api.md](cpp-api.md) are the full references.
 - `examples/` contains runnable C and C++ programs.
