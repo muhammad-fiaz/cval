@@ -25,6 +25,7 @@ cval_add_test(test_formats_extended unit/test_formats_extended.c)
 cval_add_test(test_limits unit/test_limits.c)
 cval_add_test(test_memory unit/test_memory.c)
 cval_add_test(test_regressions unit/test_regressions.c)
+cval_add_test(test_property unit/test_property.c)
 
 if(CVAL_ENABLE_CPP)
     cval_add_test(test_headers_cpp portability/test_headers_cpp.cpp)
