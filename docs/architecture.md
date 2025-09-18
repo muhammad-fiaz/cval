@@ -47,9 +47,12 @@ docs/                Architecture, API references, and guides
    arguments, malformed options, unfinalized schemas, and malformed values
    before running any validator.
 2. The dispatcher checks the expected type, then runs the node's validation
-   logic. Logical nodes (`ALL_OF`, `ANY_OF`, `NOT`, `CONDITIONAL`) evaluate
-   branches using private copies of the result and traversal state so failed
-   branches cannot leak errors into the caller's result.
+   logic. `ANY_OF`, `NOT`, and the condition of `CONDITIONAL` evaluate using
+   private one-error results and traversal-state copies so trial failures do
+   not leak into the caller's result. `ALL_OF` and the selected `CONDITIONAL`
+   branch validate directly into the caller's result and consume its error
+   budget. Every branch evaluation increments depth and remains subject to
+   `max_depth`.
 3. Collection validators push path segments and recurse with an incremented
    depth. Object fields are validated in schema declaration order so error
    output is deterministic. Duplicate and unknown fields are handled before

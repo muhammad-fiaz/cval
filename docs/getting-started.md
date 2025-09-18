@@ -112,7 +112,8 @@ int main(void) {
 Three rules cover most usage:
 
 1. Build the schema, then call `cval_schema_finalize` before validating.
-2. Keep schema children and value storage alive for as long as they are used.
+2. Builders retain attached child schemas, but values are borrowed: keep value
+   storage alive and unmodified for the duration of validation.
 3. Always destroy results and schemas you own.
 
 ## First validation in C++

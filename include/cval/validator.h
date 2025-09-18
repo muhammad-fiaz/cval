@@ -70,7 +70,7 @@ CVAL_API CVAL_NODISCARD cval_validation_options_t cval_validation_options_defaul
  * - CVAL_STATUS_OK when validation ran to completion, whether the value is
  *   valid or invalid. Inspect cval_result_is_valid() and the collected errors.
  * - CVAL_STATUS_UNFINALIZED if schema is not finalized. Finalize schemas with
- *   cval_schema_finalize() first; the C++ wrapper does this automatically.
+ *   cval_schema_finalize() or cval::schema::finalize() first.
  * - CVAL_STATUS_INVALID_ARGUMENT for NULL schema/value/result, malformed
  *   options, or an invalid value representation (non-zero flags, NULL array
  *   items with non-zero count, NULL object fields with non-zero count, or a

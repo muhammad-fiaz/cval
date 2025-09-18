@@ -28,10 +28,13 @@ Versioning once releases are tagged.
   numbers, scalars, logical composition, arrays, objects, formats, limits,
   memory pairing, C++ wrapper behavior, concurrency, C++23, and
   exception-disabled builds.
+- Deterministic randomized property tests covering string constraints,
+  numeric bounds, result determinism and error budgets, deep equality, array
+  uniqueness, and error-storage allocation counts.
 - Package integration test that installs to a staging prefix and builds a
   `find_package` consumer.
 - C and C++ examples, reproducible micro-benchmarks, architecture and API
-  references, and user guides.
+  references, user guides, a verification matrix, and known-gaps notes.
 - Local GitHub Actions workflows for CI and release packaging.
 
 ### Changed
@@ -40,9 +43,15 @@ Versioning once releases are tagged.
   based on the actual input count.
 - Deep-copied nested object defaults and embedded-NUL string constraints free
   exact allocation sizes and are exercised under allocation failure injection.
+- C API and architecture documentation now match the shipped status
+  enumerations, duplicate-key object equality behavior, and logical-composition
+  error isolation rules.
 
 ### Verified
 
-- Windows with MSVC 19.52 using the `dev-debug` and `dev-release` presets.
-- GCC, Clang, macOS, sanitizers, and the GitHub Actions workflows are
-  configured but are not verified on the development machine.
+- Windows with MSVC 19.52 using the `dev-debug`, `dev-release`, `dev-static`,
+  `dev-shared-only`, and `c-only` presets, including the install/consumer
+  package test.
+- GCC, Clang, macOS, sanitizers, coverage, and the GitHub Actions workflows are
+  configured but are not verified on the development machine. See
+  `docs/verification.md` for the full matrix.

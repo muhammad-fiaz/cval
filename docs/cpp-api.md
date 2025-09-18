@@ -72,7 +72,9 @@ Builder families mirror the C API:
 
 `cval::schema::enumeration(CVAL_TYPE_STRING)` creates an enum schema.
 `cval::schema::custom(callable)` creates a custom schema and registers the
-callable in one step.
+callable in one step. Call `finalize()` explicitly before validating; the
+wrapper does not auto-finalize, and validating an unfinalized schema reports
+`CVAL_STATUS_UNFINALIZED` through `result::status()`.
 
 `object_add_field` takes a NUL-terminated `const char *` name, matching the C
 API, so field names cannot contain embedded NUL bytes.

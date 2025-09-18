@@ -4,9 +4,10 @@ CVAL schemas can combine other schemas with `ALL_OF`, `ANY_OF`, `NOT`, and
 `CONDITIONAL`. Composition is useful for expressing alternatives, exclusions,
 and rules that depend on another constraint without duplicating primitives.
 
-All composition happens on finalized child schemas. Builders retain every
-attached child, reject direct and indirect cycles, and require their children
-before finalization.
+Child schemas may be attached while still mutable, and builders retain every
+attached child. Builders reject direct and indirect cycles, and finalizing a
+parent recursively finalizes every reachable child and freezes the whole graph.
+Composition nodes require their children before finalization.
 
 ## ALL_OF
 

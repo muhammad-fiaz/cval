@@ -137,6 +137,7 @@ full RFC or ISO implementations.
 - [Error handling and results](docs/guides/errors.md)
 - [Schema composition and custom validators](docs/guides/composition.md)
 - [Building, installing, and integrating](docs/guides/building.md)
+- [Verification matrix and known gaps](docs/verification.md)
 
 ## Examples and benchmarks
 
@@ -169,9 +170,11 @@ docs/               Architecture, references, and guides
 ## Verification
 
 The repository is developed and verified locally on Windows with MSVC 19.52
-using the `dev-debug` and `dev-release` presets. Other compilers and platforms
-are targeted by the build configuration and CI workflows but are not verified
-on this machine.
+using the `dev-debug`, `dev-release`, `dev-static`, `dev-shared-only`, and
+`c-only` presets. Other compilers and platforms are targeted by the build
+configuration and CI workflows but are not verified on this machine. See
+[docs/verification.md](docs/verification.md) for the verification matrix,
+intentional limits, and configured-but-unverified targets.
 
 ## License
 
