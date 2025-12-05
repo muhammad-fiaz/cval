@@ -138,6 +138,8 @@ full RFC or ISO implementations.
 - [Schema composition and custom validators](docs/guides/composition.md)
 - [Building, installing, and integrating](docs/guides/building.md)
 - [Verification matrix and known gaps](docs/verification.md)
+- [1.0.0 release notes](docs/release-notes-1.0.0.md) and
+  [release checklist](docs/release-checklist.md)
 
 ## Examples and benchmarks
 
