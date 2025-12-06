@@ -4,7 +4,7 @@ All notable changes to CVAL are documented in this file. The project follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic
 Versioning once releases are tagged.
 
-## [Unreleased]
+## [1.0.0] - 2025-12-06
 
 ### Added
 
@@ -34,7 +34,8 @@ Versioning once releases are tagged.
 - Package integration test that installs to a staging prefix and builds a
   `find_package` consumer.
 - C and C++ examples, reproducible micro-benchmarks, architecture and API
-  references, user guides, a verification matrix, and known-gaps notes.
+  references, user guides, a verification matrix, known-gaps notes, 1.0.0
+  release notes, and a release checklist.
 - Local GitHub Actions workflows for CI and release packaging.
 
 ### Changed
